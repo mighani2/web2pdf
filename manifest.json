@@ -1,0 +1,11 @@
+{
+  "manifest_version": 3,
+  "name": "web2PDF – Element to PDF",
+  "version": "1.0.0",
+  "description": "Pick any element on a web page with the mouse and export it to PDF, preserving images, graphics, text and layout.",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "action": {
+    "default_title": "web2PDF – Export element to PDF",
+    "default_popup": "popup.html"
+  }
+}

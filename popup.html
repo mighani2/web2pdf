@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font: 13px/1.4 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    width: 260px;
+    margin: 0;
+    padding: 14px;
+    background: Canvas;
+    color: CanvasText;
+  }
+  h1 {
+    font-size: 14px;
+    margin: 0 0 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  h1 span { font-weight: 400; opacity: .6; font-size: 11px; }
+  .row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 10px 0;
+    gap: 10px;
+  }
+  label { user-select: none; }
+  select, input[type="number"] {
+    font: inherit;
+    padding: 3px 5px;
+    border: 1px solid color-mix(in srgb, CanvasText 30%, transparent);
+    border-radius: 5px;
+    background: Field;
+    color: FieldText;
+  }
+  input[type="number"] { width: 60px; }
+  .switch { display: inline-flex; align-items: center; gap: 6px; }
+  button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    font: 600 13px system-ui, sans-serif;
+    color: #fff;
+    background: #2563eb;
+    border: 0;
+    border-radius: 7px;
+    cursor: pointer;
+  }
+  button:hover { background: #1d4ed8; }
+  button:active { transform: translateY(1px); }
+  .hint {
+    margin-top: 10px;
+    font-size: 11px;
+    opacity: .7;
+    line-height: 1.35;
+  }
+  .status {
+    margin-top: 10px;
+    font-size: 11px;
+    color: #dc2626;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <h1>web2PDF <span>element → pdf</span></h1>
+
+  <div class="row">
+    <label for="orientation">Orientation</label>
+    <select id="orientation">
+      <option value="portrait">Portrait</option>
+      <option value="landscape">Landscape</option>
+    </select>
+  </div>
+
+  <div class="row">
+    <label for="background">Background graphics</label>
+    <span class="switch"><input type="checkbox" id="background" checked></span>
+  </div>
+
+  <div class="row">
+    <label for="scale">Scale (%)</label>
+    <input type="number" id="scale" min="10" max="200" step="5" value="100">
+  </div>
+
+  <button id="pick">Pick element</button>
+
+  <p class="hint">Click “Pick element”, then hover the page and click the part you want. Press <b>Esc</b> to cancel. Chrome’s Save-as-PDF dialog opens next.</p>
+  <p class="status" id="status"></p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
